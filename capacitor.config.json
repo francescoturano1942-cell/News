@@ -1,0 +1,6 @@
+{
+  "appId": "it.victory.newsrealtime",
+  "appName": "NEWS REAL TIME",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FFFFFF", "adjustMarginsForEdgeToEdge": "auto" }
+}
