@@ -1,0 +1,30 @@
+name: Crea APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Apri il pacchetto
+        run: unzip -o news-real-time.zip -d progetto
+      - name: Prepara Android
+        working-directory: progetto
+        run: bash prepara.sh ${{ github.run_number }}
+      - name: Compila
+        working-directory: progetto/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEWS-REAL-TIME-APK
+          path: progetto/android/app/build/outputs/apk/debug/app-debug.apk
